@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bize Özel ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <div class="heart-icon">❤️</div>
+            <h2>Sadece İkimiz İçin...</h2>
+            <p>Lütfen özel şifremizi gir sevgilim:</p>
+            <input type="password" id="password-input" placeholder="Şifre nedir?">
+            <br>
+            <button onclick="checkPassword()">Giriş Yap</button>
+            <p id="error-message" style="color: red; display: none; margin-top: 10px;">Yanlış şifre, tekrar dene aşkım!</p>
+        </div>
+    </div>
+
+    <div id="main-content" style="display: none;">
+        
+        <header class="profile-section">
+            <div class="heart-icon">💖</div>
+            <h1>İyi ki Varsın...</h1>
+            
+            <div class="music-player">
+                <p>🎵 Bizim Şarkımız</p>
+                <audio id="myAudio" controls>
+                    <source src="sarkimiz.mp3" type="audio/mpeg">
+                    Tarayıcın ses dosyasını desteklemiyor.
+                </audio>
+            </div>
+
+            <div id="counter-box">
+                <p>Tam <span id="day-count">0</span> gündür beraberiz!</p>
+            </div>
+
+            <div id="countdown-box">
+                <p>Buluşmamıza (1 Haziran) Kalan:</p>
+                <h3 id="timer">Yükleniyor...</h3>
+            </div>
+        </header>
+
+        <section class="gallery">
+            <h2 class="section-title">En Güzel Anlarımız</h2>
+            
+            <div class="slide-container">
+                <img src="biz.jpg.jpeg" alt="Anı 1" class="couple-photo">
+                <div class="photo-note">Buraya bu fotoğraf için romantik bir not yazabilirsin... ❤️</div>
+            </div>
+
+            <div class="slide-container">
+                <div class="photo-placeholder">İkinci Fotoğraf Gelecek</div>
+                <div class="photo-note">Henüz buraya fotoğraf eklemedik ama notu hazır! ✨</div>
+            </div>
+        </section>
+
+        <section class="timeline">
+            <div class="memory">
+                <span class="date">Tarih</span>
+                <h3>Anı Başlığı</h3>
+                <p>O gün yaşanan güzel bir anıyı buraya ekle.</p>
+            </div>
+        </section>
+
+        <section class="special-vault">
+            <div id="vault-btn-container">
+                <button id="vault-btn" onclick="openVault()">🔐 Not Bırak / Oku</button>
+            </div>
+            
+            <div id="vault-content" style="display: none;">
+                <h3>Bize Özel Notlar</h3>
+                <textarea id="love-note-input" placeholder="Ona bugün ne söylemek istersin?"></textarea>
+                <br>
+                <button onclick="saveNote()" style="background-color: #4caf50;">Notu Kaydet</button>
+                
+                <div id="saved-notes">
+                    <h4>Bırakılan Son Not:</h4>
+                    <p id="note-display">Henüz bir not bırakılmamış...</p>
+                </div>
+            </div>
+        </section>
+
+        <footer style="margin-top: 50px; padding-bottom: 20px; font-size: 0.8rem; opacity: 0.7;">
+            Seni Çok Seviyorum...
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
