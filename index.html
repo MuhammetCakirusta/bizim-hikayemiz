@@ -8,85 +8,92 @@
 </head>
 <body>
 
+    <div id="heart-container"></div>
+
     <div id="login-screen">
         <div class="login-box">
-            <div class="heart-icon">❤️</div>
+            <div class="heart-icon-main">❤️</div>
             <h2>Sadece İkimiz İçin...</h2>
-            <p>Lütfen özel şifremizi gir sevgilim:</p>
-            <input type="password" id="password-input" placeholder="Şifre nedir?">
+            <p>Özel şifremizi gir sevgilim:</p>
+            <input type="password" id="password-input" placeholder="Şifre?">
             <br>
             <button onclick="checkPassword()">Giriş Yap</button>
-            <p id="error-message" style="color: red; display: none; margin-top: 10px;">Yanlış şifre, tekrar dene aşkım!</p>
+            <p id="error-message" style="color: red; display: none; margin-top: 10px;">Yanlış şifre!</p>
         </div>
     </div>
 
     <div id="main-content" style="display: none;">
         
-        <header class="profile-section">
-            <div class="heart-icon">💖</div>
-            <h1>İyi ki Varsın...</h1>
+        <div class="sidebar">
+            <button onclick="showSection('home')">🏠 Ana Sayfa</button>
+            <button onclick="showSection('blog')">✍️ Notlarımız</button>
+            <button onclick="showSection('gallery')">🖼️ Galeri</button>
+            <button onclick="showSection('chat')">💬 Mesaj Panosu</button>
+            <button onclick="showSection('vault')">🔐 Özel Kasa</button>
+        </div>
+
+        <div class="content-area">
             
-            <div class="music-player">
-                <p>🎵 Bizim Şarkımız</p>
-                <audio id="myAudio" controls>
-                    <source src="sarkimiz.mp3" type="audio/mpeg">
-                    Tarayıcın ses dosyasını desteklemiyor.
-                </audio>
-            </div>
-
-            <div id="counter-box">
-                <p>Tam <span id="day-count">0</span> gündür beraberiz!</p>
-            </div>
-
-            <div id="countdown-box">
-                <p>Buluşmamıza (1 Haziran) Kalan:</p>
-                <h3 id="timer">Yükleniyor...</h3>
-            </div>
-        </header>
-
-        <section class="gallery">
-            <h2 class="section-title">En Güzel Anlarımız</h2>
-            
-            <div class="slide-container">
-                <img src="biz.jpg.jpeg" alt="Anı 1" class="couple-photo">
-                <div class="photo-note">Buraya bu fotoğraf için romantik bir not yazabilirsin... ❤️</div>
-            </div>
-
-            <div class="slide-container">
-                <div class="photo-placeholder">İkinci Fotoğraf Gelecek</div>
-                <div class="photo-note">Henüz buraya fotoğraf eklemedik ama notu hazır! ✨</div>
-            </div>
-        </section>
-
-        <section class="timeline">
-            <div class="memory">
-                <span class="date">Tarih</span>
-                <h3>Anı Başlığı</h3>
-                <p>O gün yaşanan güzel bir anıyı buraya ekle.</p>
-            </div>
-        </section>
-
-        <section class="special-vault">
-            <div id="vault-btn-container">
-                <button id="vault-btn" onclick="openVault()">🔐 Not Bırak / Oku</button>
-            </div>
-            
-            <div id="vault-content" style="display: none;">
-                <h3>Bize Özel Notlar</h3>
-                <textarea id="love-note-input" placeholder="Ona bugün ne söylemek istersin?"></textarea>
-                <br>
-                <button onclick="saveNote()" style="background-color: #4caf50;">Notu Kaydet</button>
-                
-                <div id="saved-notes">
-                    <h4>Bırakılan Son Not:</h4>
-                    <p id="note-display">Henüz bir not bırakılmamış...</p>
+            <section id="home" class="page-section">
+                <div class="profile-section">
+                    <div class="heart-icon-animated">💖</div>
+                    <h1>İyi ki Varsın...</h1>
+                    <div id="counter-box">
+                        <p>Tam <span id="day-count">0</span> gündür beraberiz!</p>
+                    </div>
+                    <div id="countdown-box">
+                        <p>1 Haziran Buluşmamıza:</p>
+                        <h3 id="timer">Yükleniyor...</h3>
+                    </div>
+                    <audio id="myAudio" controls style="margin-top: 20px; width: 100%;">
+                        <source src="sarkimiz.mp3" type="audio/mpeg">
+                    </audio>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <footer style="margin-top: 50px; padding-bottom: 20px; font-size: 0.8rem; opacity: 0.7;">
-            Seni Çok Seviyorum...
-        </footer>
+            <section id="blog" class="page-section" style="display:none;">
+                <h2 class="section-title">✍️ Blog Notlarımız</h2>
+                <div class="memory">
+                    <span class="date">Anı Tarihi</span>
+                    <h3>Mutlu Bir Anı</h3>
+                    <p>Hikayemizi buraya yazmaya devam edelim...</p>
+                </div>
+            </section>
+
+            <section id="gallery" class="page-section" style="display:none;">
+                <h2 class="section-title">🖼️ Fotoğraflarımız</h2>
+                <div class="photo-container">
+                    <img src="biz.jpg.jpeg" class="couple-photo">
+                    <div class="photo-note">Her şey seninle güzel... ❤️</div>
+                </div>
+            </section>
+
+            <section id="chat" class="page-section" style="display:none;">
+                <h2 class="section-title">💬 Mesaj Panomuz</h2>
+                <div id="chat-box" class="message-display"></div>
+                <div class="chat-inputs">
+                    <textarea id="chat-text" placeholder="Bir şeyler yaz..."></textarea>
+                    <input type="file" id="chat-photo" accept="image/*">
+                    <button onclick="postMessage('chat')">Gönder</button>
+                </div>
+            </section>
+
+            <section id="vault" class="page-section" style="display:none;">
+                <h2 class="section-title">🔐 Özel Kasa</h2>
+                <div id="vault-locked">
+                    <button class="vault-btn" onclick="openVault()">Kasayı Aç</button>
+                </div>
+                <div id="vault-unlocked" style="display: none;">
+                    <div id="vault-chat-box" class="message-display"></div>
+                    <div class="chat-inputs">
+                        <textarea id="vault-text" placeholder="Gizli bir not bırak..."></textarea>
+                        <input type="file" id="vault-photo" accept="image/*">
+                        <button onclick="postMessage('vault')" style="background: #4caf50;">Gizli Notu At</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
     </div>
 
     <script src="script.js"></script>
