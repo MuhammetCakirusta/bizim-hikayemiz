@@ -6,6 +6,7 @@ body {
     overflow-x: hidden;
 }
 
+/* ARKA PLAN KALP EFEKTİ */
 #heart-container {
     position: fixed;
     top: 0;
@@ -28,6 +29,7 @@ body {
     100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
 }
 
+/* GİRİŞ EKRANI */
 #login-screen {
     position: fixed;
     width: 100%;
@@ -41,18 +43,28 @@ body {
 
 .login-box {
     background: white;
-    padding: 40px;
-    border-radius: 30px;
+    padding: 30px;
+    border-radius: 20px;
     text-align: center;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 280px;
 }
 
+.login-box input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+/* YAN MENÜ (SIDEBAR) */
 .sidebar {
     position: fixed;
     left: 0;
     top: 0;
     height: 100%;
-    width: 60px;
+    width: 55px;
     background: #d81b60;
     display: flex;
     flex-direction: column;
@@ -62,74 +74,78 @@ body {
     z-index: 1000;
 }
 
-.sidebar:hover { width: 170px; }
+.sidebar:hover { width: 150px; }
 
 .sidebar button {
     background: none;
     border: none;
     color: white;
-    padding: 20px;
+    padding: 15px;
     text-align: left;
     cursor: pointer;
     white-space: nowrap;
-    width: 170px;
+    width: 150px;
     font-size: 16px;
 }
 
+.sidebar button:hover { background: #ad1457; }
+
+/* İÇERİK ALANI */
 .content-area {
-    margin-left: 70px;
+    margin-left: 65px;
     padding: 20px;
-    width: calc(100% - 90px);
-    max-width: 600px;
+    max-width: 500px;
 }
 
-.message-display {
+.info-box {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 10px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+/* MESAJ ALANI */
+.msg-display {
     background: white;
     height: 350px;
     border-radius: 20px;
     overflow-y: auto;
-    padding: 20px;
-    margin-bottom: 15px;
+    padding: 15px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+    gap: 10px;
+    margin-bottom: 10px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
 }
 
 .message {
     background: #f8bbd0;
-    padding: 12px;
-    border-radius: 15px;
-    text-align: left;
-    max-width: 85%;
+    padding: 10px;
+    border-radius: 12px;
     align-self: flex-start;
+    max-width: 90%;
+    text-align: left;
     color: #4a148c;
-}
-
-.message img {
-    max-width: 100%;
-    border-radius: 10px;
-    margin-top: 8px;
 }
 
 .chat-inputs textarea {
     width: 100%;
-    height: 70px;
-    border-radius: 15px;
-    padding: 10px;
+    height: 60px;
+    border-radius: 12px;
     border: 2px solid #f8bbd0;
+    padding: 10px;
     resize: none;
+    box-sizing: border-box;
 }
 
-.chat-inputs button {
+.send-btn {
     background: #d81b60;
     color: white;
     border: none;
     padding: 10px 20px;
     border-radius: 10px;
-    margin-top: 10px;
     cursor: pointer;
+    margin-top: 5px;
+    width: 100%;
 }
-
-.couple-photo { width: 100%; border-radius: 20px; }
-#counter-box, #countdown-box { background: white; padding: 15px; border-radius: 20px; margin: 10px 0; }
